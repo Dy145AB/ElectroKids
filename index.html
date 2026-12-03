@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c63ff">
+  <link rel="icon" href="logo.png" type="image/png">
+  <meta name="description" content="ElectroKids: aprende electrónica construyendo circuitos.">
+  <title>ElectroKids | Aprende creando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="intro-gate" id="introGate" hidden>
+    <div class="intro-gate-card">
+      <span class="eyebrow">⚡ BIENVENIDO A ELECTROKIDS</span>
+      <h1>Antes de iniciar sesión...</h1>
+      <p>Primero debes ver este video de bienvenida completo. Después podrás entrar o crear tu cuenta.</p>
+      <div class="intro-gate-frame" id="introGateFrame">
+        <video id="introVideo" controls playsinline preload="metadata">
+          <source src="assets/videos/intro-electrokids.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+      <p class="intro-gate-status" id="introGateStatus">Reproduce el video hasta el final para habilitar el inicio de sesión.</p>
+      <button class="button button-primary button-large" id="introGateContinue" type="button" disabled>Termina el video para continuar</button>
+    </div>
+  </div>
+  <div class="auth-gate" id="authGate" hidden></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home" aria-label="ElectroKids inicio">
+      <span class="brand-icon"><img src="logo.png" alt="" width="34" height="34"></span><span>Electro<span>Kids</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-link active" data-view="home">Inicio</button>
+      <button class="nav-link" data-view="learn">Aprender</button>
+      <button class="nav-link" data-view="library">Biblioteca</button>
+      <button class="nav-link" data-view="simulator">Simulador</button>
+      <button class="nav-link" data-view="saved">Mis circuitos</button>
+    </nav>
+    <div class="top-actions">
+      <span class="star-chip" id="starChip" title="Tus estrellas">⭐ <b id="starCount">0</b></span>
+      <span class="user-chip" id="userChip"></span>
+      <button class="button button-small button-outline" id="accountButton">Salir</button>
+    </div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero page-width">
+        <div class="hero-copy">
+          <span class="eyebrow">🚀 ¡La electrónica puede ser divertida!</span>
+          <h1>¡Vamos a crear<br><span>un circuito!</span></h1>
+          
+          <div class="hero-actions">
+            <button class="button button-primary button-large" data-view="simulator">⚡ Crear mi circuito</button>
+            <button class="button button-white button-large" data-view="learn">📚 Quiero aprender</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un circuito electrónico">
+          <div class="art-sun">✦</div>
+          <div class="art-card">
+            <div class="art-board">
+              <div class="board-holes"></div>
+              <div class="art-led"></div>
+              <div class="art-resistor">〰</div>
+              <div class="art-wire wire-red"></div>
+              <div class="art-wire wire-blue"></div>
+            </div>
+            <div class="art-bolt">⚡</div>
+          </div>
+          <span class="float-bubble bubble-one">💡</span>
+          <span class="float-bubble bubble-two">🔋</span>
+          <span class="float-bubble bubble-three">⭐</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="view page-width content-view" id="learnView">
+      <div class="section-heading"><span class="eyebrow">📚 PEQUEÑAS LECCIONES</span><h1>Conoce las piezas</h1><p>Estas son las piezas que usarás para crear tus circuitos.</p>
+        <div class="learn-jump"><button type="button" class="button button-white" data-jump="labPieces">🧰 Piezas del laboratorio</button><button type="button" class="button button-primary" data-jump="arduinoLearn">🤖 Todos los componentes del Arduino</button></div></div>
+      <div id="labPieces" class="learn-anchor"></div>
+      <div class="lesson-grid">
+        <article class="lesson-card"><div class="lesson-emoji emoji-yellow">🤖</div><h3>Arduino</h3><p>Es la tarjeta que da la energía y piensa. Con tu programa decide qué pines se encienden y cuáles se apagan.</p><span class="lesson-tag">Cerebro</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-pink">💡</div><h3>LED</h3><p>Es una pequeña luz. Tiene polaridad: la pata larga es positiva (+), se llama ánodo, y la corta es negativa (−), se llama cátodo.</p><span class="lesson-tag">Luz</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-blue">〰️</div><h3>Resistencia</h3><p>Es un “freno” para la electricidad. Limita la corriente para proteger al LED. ¡Sin ella, el LED se puede quemar!</p><span class="lesson-tag">Protección</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-green">🧩</div><h3>Protoboard</h3><p>Es una tabla con agujeros para conectar piezas sin soldar. Los 5 agujeros de una columna están unidos por dentro.</p><span class="lesson-tag">Conexiones</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-purple">🧵</div><h3>Cables</h3><p>Unen dos puntos para que la corriente tenga un camino. Los colores ayudan: rojo para el +, negro para GND.</p><span class="lesson-tag">Unión</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-orange">🔌</div><h3>Circuito</h3><p>Es un camino cerrado por el que puede circular la corriente: sale de un pin, pasa por las piezas y regresa a GND.</p><span class="lesson-tag">Concepto clave</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-yellow">🔘</div><h3>Interruptor</h3><p>Abre o cierra el camino. Cerrado deja pasar la electricidad; abierto la detiene, como una puerta.</p><span class="lesson-tag">Control</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-blue">⬛</div><h3>GND (tierra)</h3><p>Es el camino de regreso de la electricidad. Todo circuito empieza en un pin con energía y termina en GND.</p><span class="lesson-tag">Regreso</span></article>
+        <article class="lesson-card"><div class="lesson-emoji emoji-green">🔀</div><h3>Serie y paralelo</h3><p>En serie, las piezas van una tras otra. En paralelo, cada una tiene su propio camino. ¡Pruébalo en el laboratorio!</p><span class="lesson-tag">Conexiones</span></article>
+      </div>
+
+      <section class="ard-learn" id="arduinoLearn">
+        <div class="section-heading ard-heading"><span class="eyebrow">🤖 TU ARDUINO UNO</span><h2>Todos los componentes del Arduino</h2>
+          <p>Desde el botón y las luces hasta el cerebro y los relojes: toca los números sobre la placa para descubrir qué hace cada pieza.</p></div>
+        <div class="ard-progress"><div class="ard-progress-bar"><i id="ardProgressFill"></i></div><span id="ardProgressText">Has explorado 0 de 33 componentes</span><button type="button" class="ard-reset" id="ardResetProgress" title="Empezar de cero">↺</button></div>
+        <div class="ard-explorer" id="ardExplorer">
+          <div class="ard-board-card">
+            <div class="ard-board-head"><b>Arduino UNO R3</b><span>Vista desde arriba</span></div>
+            <div class="ard-stage" id="ardStage"></div>
+            <div class="ard-legend"><span><i class="dot-sample"></i> Toca un número</span><span><i class="dot-sample done"></i> Ya explorado</span><span><i class="box-sample"></i> Pieza resaltada</span></div>
+          </div>
+          <aside class="ard-detail" id="ardDetail" aria-live="polite"></aside>
+        </div>
+      </section>
+    </section>
+
+    <section class="view page-width content-view" id="libraryView">
+      <div class="section-heading"><span class="eyebrow">📚 RECURSOS PARA SEGUIR APRENDIENDO</span><h1>Biblioteca ElectroKids</h1><p>Una lista de videos recomendados para comprender mejor la electrónica y reforzar lo aprendido.</p></div>
+      <div class="library-grid">
+        <article class="library-card"><div class="library-embed"><iframe src="https://www.youtube-nocookie.com/embed/Zs9MZosVuqo" title="Video recomendado 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="library-card-body"><span class="library-tag">VIDEO 1</span><h3>Aprende más sobre el tema</h3><p>Un recurso audiovisual para reforzar lo aprendido en ElectroKids.</p><a href="https://www.youtube.com/watch?v=Zs9MZosVuqo" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a></div></article>
+        <article class="library-card"><div class="library-embed"><iframe src="https://www.youtube-nocookie.com/embed/E_vhleoXIsQ" title="Video recomendado 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="library-card-body"><span class="library-tag">VIDEO 2</span><h3>Refuerza tus conocimientos</h3><p>Continúa explorando conceptos y ejemplos relacionados con la electrónica.</p><a href="https://www.youtube.com/watch?v=E_vhleoXIsQ" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a></div></article>
+        <article class="library-card" id="thirdLibraryCard"><div class="library-embed"><video controls playsinline preload="metadata"><source src="assets/videos/intro-electrokids.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></div><div class="library-card-body"><span class="library-tag">VIDEO 3</span><h3>ElectroKids: Aprende creando</h3><p>Conoce ElectroKids y aprende creando tus propios circuitos.</p></div></article>
+      </div>
+    </section>
+
+    <section class="view page-width content-view" id="simulatorView">
+      <div class="sim-heading">
+        <div><span class="eyebrow">🧪 LABORATORIO ELECTROKIDS</span><h1>Crea tu circuito</h1><p>El Arduino y la protoboard ya están listos. Elige una herramienta y <b>arrastra de un agujero a otro</b>.</p></div>
+        <div class="sim-actions">
+          <button class="button button-primary" id="saveButton">💾 Guardar</button>
+        </div>
+      </div>
+
+      <div class="lab" id="labWrap">
+        <div class="lab-bar" id="labBar" role="toolbar" aria-label="Herramientas del laboratorio">
+          <div class="lab-group"><b>CABLE</b><span class="lab-dot act" data-k="wire" data-c="#e53935" style="background:#e53935" role="button" tabindex="0" aria-label="Cable rojo" title="Cable rojo"></span><span class="lab-dot" data-k="wire" data-c="#212121" style="background:#212121" role="button" tabindex="0" aria-label="Cable negro" title="Cable negro"></span><span class="lab-dot" data-k="wire" data-c="#1e5bd8" style="background:#1e5bd8" role="button" tabindex="0" aria-label="Cable azul" title="Cable azul"></span></div>
+          <div class="lab-group"><b>LED</b><span class="lab-dot" data-k="led" data-c="#ef4444" style="background:#ef4444" role="button" tabindex="0" aria-label="LED rojo" title="LED rojo"></span><span class="lab-dot" data-k="led" data-c="#22c55e" style="background:#22c55e" role="button" tabindex="0" aria-label="LED verde" title="LED verde"></span><span class="lab-dot" data-k="led" data-c="#3b82f6" style="background:#3b82f6" role="button" tabindex="0" aria-label="LED azul" title="LED azul"></span><span class="lab-dot" data-k="led" data-c="#facc15" style="background:#facc15" role="button" tabindex="0" aria-label="LED amarillo" title="LED amarillo"></span><span class="lab-dot" data-k="led" data-c="#f3f4f6" style="background:#f3f4f6" role="button" tabindex="0" aria-label="LED blanco" title="LED blanco"></span></div>
+          <div class="lab-group"><b>PIEZAS</b><button type="button" data-k="res">〰️ Resistencia</button><button type="button" data-k="sw">🔘 Interruptor</button></div>
+          <div class="lab-group"><b>ACCIONES</b><button type="button" data-k="hand">✋ Mano</button><button type="button" data-k="del">🗑️ Borrar</button><button type="button" id="btnUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer">↶</button><button type="button" id="btnClear" class="lab-clear">🧹 Limpiar</button></div>
+          <button type="button" id="btnSim" class="lab-sim">▶ Simular</button>
+        </div>
+        <div class="lab-examples">
+          <span>Prueba un ejemplo:</span>
+          <button type="button" class="lab-ex" data-example="basic">💡 Mi primer LED</button>
+          <button type="button" class="lab-ex" data-example="switch">🔘 Con interruptor</button>
+          <button type="button" class="lab-ex" data-example="series">➡️ En serie</button>
+          <button type="button" class="lab-ex" data-example="parallel">🔀 En paralelo</button>
+          <span class="lab-spacer"></span>
+          <button type="button" class="lab-mini" id="btnSound" aria-pressed="false">🔇 Sonido</button>
+          <button type="button" class="lab-mini" id="btnFull">⤢ Ampliar</button>
+        </div>
+        <div class="lab-board-wrap">
+          <svg id="labBoard" viewBox="0 0 940 952" role="img" aria-label="Arduino UNO y protoboard listos para conectar"></svg>
+        </div>
+        <div class="lab-info">
+          <div class="lab-coach"><img src="logo.png" alt="" width="64" height="64"><div id="labMsg" class="lab-msg info" aria-live="polite"></div></div>
+          <aside id="labCard" class="lab-card" aria-live="polite"><div class="lab-card-ico">👋</div><div><h3>¡Hola!</h3><p>Toca una parte del Arduino o de la protoboard y aquí te cuento qué hace.</p></div></aside>
+        </div>
+      </div>
+
+      <section class="arduino-lab" id="arduinoLab">
+        <div class="arduino-title"><div><h2>🤖 Programa tu Arduino</h2><p class="arduino-sub">Arma el programa con bloques. Luego toca <b>Ejecutar</b> (o <b>▶ Simular</b> arriba) y mira tus LED en la protoboard.</p></div><span class="arduino-badge" id="arduinoState">Listo</span></div>
+        <div class="blocks-layout">
+          <div class="block-palette" id="blockPalette"></div>
+          <div class="block-work"><div class="block-prog" id="blockProg"></div><div class="pin-chips" id="pinChips"></div></div>
+        </div>
+        <div class="arduino-buttons">
+          <button type="button" class="button button-primary" id="arduinoRun">▶ Ejecutar</button>
+          <button type="button" class="button button-white" id="arduinoStop">■ Detener</button>
+          <label class="block-example">📚 Ejemplos
+            <select id="blockExample"><option value="">Elige uno…</option><option value="slow">Parpadeo lento</option><option value="fast">Parpadeo rápido</option><option value="long">Luz larga y corta</option><option value="five">Parpadea 5 veces</option><option value="alt">Dos luces que se turnan (pines 13 y 12)</option></select>
+          </label>
+          <button type="button" class="button button-outline" id="codeToggle">👀 Ver código</button>
+        </div>
+        <pre class="block-code" id="blockCodeWrap" hidden><code id="blockCode"></code></pre>
+      </section>
+    </section>
+
+    <section class="view page-width content-view" id="savedView">
+      <div class="section-heading"><span class="eyebrow">💾 TUS CREACIONES</span><h1>Mis circuitos</h1><p>Los circuitos guardados en este navegador aparecerán aquí.</p></div>
+      <div class="saved-toolbar"><span id="savedCount">0 circuitos guardados</span><button class="button button-primary" data-view="simulator">＋ Nuevo circuito</button></div>
+      <div class="saved-grid" id="savedGrid"></div>
+    </section>
+
+    <section class="view page-width content-view" id="tutorialView">
+      <div class="section-heading"><span class="eyebrow">🎬 GUÍA RÁPIDA</span><h1>¿Cómo se juega y se aprende?</h1><p>Sigue estos pasos para encender tu primer LED.</p></div>
+      <div class="tutorial-layout">
+        <div class="video-col">
+          <div class="video-box" id="ytBox"><div class="play-circle">▶</div><h3>¡Bienvenido a ElectroKids!</h3><p>Aquí aparecerá el video explicativo</p></div>
+          <div class="video-load"><input id="ytUrl" placeholder="Pega aquí el enlace de YouTube" aria-label="Enlace de YouTube"><button class="button button-primary" id="ytLoad">Cargar video</button></div>
+          <details class="video-script"><summary>📝 Guion del video (unos 4 minutos)</summary>
+            <ol>
+              <li><b>Bienvenida.</b> “Hola, hoy aprenderás cómo piensa un Arduino.” Mostrar la pantalla de inicio.</li>
+              <li><b>Conoce la placa.</b> En Aprender, tocar los números del Arduino y leer cada tarjeta.</li>
+              <li><b>Conecta.</b> Cable rojo del pin 13 a la protoboard, resistencia, LED con la pata larga (+) primero y cable negro a GND.</li>
+              <li><b>Errores.</b> Girar el LED y quitar la resistencia a propósito: “Los errores nos enseñan”.</li>
+              <li><b>Programa.</b> Elegir “Parpadeo lento” en los bloques y tocar Ejecutar.</li>
+              <li><b>Reto.</b> “Haz que parpadee más rápido.” Despedida.</li>
+            </ol>
+          </details>
+        </div>
+        <div class="tutorial-steps">
+          <article><span>1</span><div><b>Conoce tu Arduino</b><p>En <b>Aprender</b> toca los números sobre la placa para descubrir qué hace cada pieza.</p></div></article>
+          <article><span>2</span><div><b>Conecta un cable</b><p>En el <b>Simulador</b> elige un cable y arrastra desde el pin 13 hasta un agujero de la protoboard.</p></div></article>
+          <article><span>3</span><div><b>Pon la resistencia y el LED</b><p>Resistencia primero, luego el LED con la pata larga (+) hacia el pin. Termina con un cable a GND.</p></div></article>
+          <article><span>4</span><div><b>Simula y programa</b><p>Toca <b>▶ Simular</b> para ver tu LED. Después cambia los bloques y guarda tu circuito.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="page-width footer-inner"><a class="brand" href="#" data-view="home"><span class="brand-icon"><img src="logo.png" alt="" width="34" height="34"></span><span>Electro<span>Kids</span></span></a><p>Aprender haciendo es la mejor conexión. 💜</p></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="uno-source" hidden aria-hidden="true"><svg class="uno-art" viewBox="-52 -4 540 381" width="540" height="381" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" aria-hidden="true">
+<defs>
+ <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0d909b"/><stop offset=".55" stop-color="#087f8b"/><stop offset="1" stop-color="#06707b"/></linearGradient>
+ <linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3a3a3f"/><stop offset=".5" stop-color="#1b1b1e"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#e2b93b"/><stop offset="1" stop-color="#a77d12"/></linearGradient>
+ <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f4f6f7"/><stop offset=".18" stop-color="#c3cacf"/><stop offset=".5" stop-color="#e9edef"/>
+  <stop offset=".82" stop-color="#a9b2b8"/><stop offset="1" stop-color="#dfe4e7"/></linearGradient>
+ <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#9aa4aa"/><stop offset=".5" stop-color="#e8ecee"/><stop offset="1" stop-color="#aab3b8"/></linearGradient>
+ <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2b2b2f"/><stop offset=".5" stop-color="#1a1a1d"/><stop offset="1" stop-color="#101012"/></linearGradient>
+ <radialGradient id="capTop" cx=".38" cy=".35" r=".8">
+  <stop offset="0" stop-color="#f6f8f9"/><stop offset=".65" stop-color="#c7cdd1"/><stop offset="1" stop-color="#8f989e"/></radialGradient>
+ <radialGradient id="btnCap" cx=".35" cy=".3" r=".9">
+  <stop offset="0" stop-color="#6b6e73"/><stop offset="1" stop-color="#1b1c1e"/></radialGradient>
+ <filter id="sh" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="1.5" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<g filter="url(#sh)"><path d="M6,0 L474.01,0 Q480.01,0 480.01,6 L480.01,136.89 L462.23,154.67 L462.23,259.56 L480.01,277.34 L480.01,367.34 Q480.01,373.34 474.01,373.34 L6,373.34 Q0,373.34 0,367.34 L0,6 Q0,0 6,0 Z" fill="url(#pcb)" stroke="#05606a" stroke-width="2"/></g>
+<path d="M6,0 L474.01,0 Q480.01,0 480.01,6 L480.01,136.89 L462.23,154.67 L462.23,259.56 L480.01,277.34 L480.01,367.34 Q480.01,373.34 474.01,373.34 L6,373.34 Q0,373.34 0,367.34 L0,6 Q0,0 6,0 Z" fill="none" stroke="#2bb6c0" stroke-opacity=".35" stroke-width="1" transform="translate(0 0)"/>
+<g fill="none" stroke="#19a9b4" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M149.3,26.78 V60 L137.3,74 V196"/>
+<path d="M167.1,26.78 V72 L155.1,86 V196"/>
+<path d="M184.9,26.78 V84 L172.9,98 V196"/>
+<path d="M202.7,26.78 V96 L190.7,110 V196"/>
+<path d="M220.4,26.78 V66 L208.4,80 V196"/>
+<path d="M238.2,26.78 V78 L226.2,92 V196"/>
+<path d="M256.0,26.78 V90 L244.0,104 V196"/>
+<path d="M273.8,26.78 V60 L261.8,74 V196"/>
+<path d="M291.6,26.78 V72 L279.6,86 V196"/>
+<path d="M309.3,26.78 V84 L297.3,98 V196"/>
+<path d="M337.8,26.78 V78 L325.8,92 V196"/>
+<path d="M355.6,26.78 V90 L367.6,104 V196"/>
+<path d="M373.3,26.78 V60 L361.3,74 V196"/>
+<path d="M391.1,26.78 V72 L403.1,86 V196"/>
+<path d="M408.9,26.78 V84 L396.9,98 V196"/>
+<path d="M426.7,26.78 V96 L438.7,110 V196"/>
+<path d="M444.4,26.78 V66 L432.4,80 V196"/>
+<path d="M462.2,26.78 V78 L474.2,92 V196"/>
+<path d="M177.8,346.55999999999995 V300 L187.8,288 V280"/>
+<path d="M195.6,346.55999999999995 V300 L205.6,288 V280"/>
+<path d="M213.3,346.55999999999995 V300 L223.3,288 V280"/>
+<path d="M231.1,346.55999999999995 V300 L241.1,288 V280"/>
+<path d="M248.9,346.55999999999995 V300 L258.9,288 V280"/>
+<path d="M266.7,346.55999999999995 V300 L276.7,288 V280"/>
+<path d="M284.4,346.55999999999995 V300 L294.4,288 V280"/>
+<path d="M302.2,346.55999999999995 V300 L312.2,288 V280"/>
+<path d="M337.8,346.55999999999995 V300 L347.8,288 V280"/>
+<path d="M355.6,346.55999999999995 V300 L365.6,288 V280"/>
+<path d="M373.3,346.55999999999995 V300 L383.3,288 V280"/>
+<path d="M391.1,346.55999999999995 V300 L401.1,288 V280"/>
+<path d="M408.9,346.55999999999995 V300 L418.9,288 V280"/>
+<path d="M426.7,346.55999999999995 V300 L436.7,288 V280"/>
+<path d="M70,110 H132 L146,124 V170"/><path d="M70,130 H122 L136,144 V178"/><path d="M186,176 H200 L210,196 V210"/><path d="M140,255 H186"/><path d="M140,285 H186 L200 273"/><path d="M60,32 H96"/><path d="M60,52 V70 H126"/>
+</g>
+<circle cx="97.8" cy="355.6" r="12" fill="#c9cfd2" stroke="#8d979c" stroke-width="1"/><circle cx="97.8" cy="355.6" r="8.6" fill="#e9eef0" stroke="#5d6a70" stroke-width="1.2"/>
+<circle cx="106.7" cy="17.8" r="12" fill="#c9cfd2" stroke="#8d979c" stroke-width="1"/><circle cx="106.7" cy="17.8" r="8.6" fill="#e9eef0" stroke="#5d6a70" stroke-width="1.2"/>
+<circle cx="462.2" cy="320.0" r="12" fill="#c9cfd2" stroke="#8d979c" stroke-width="1"/><circle cx="462.2" cy="320.0" r="8.6" fill="#e9eef0" stroke="#5d6a70" stroke-width="1.2"/>
+<circle cx="462.2" cy="124.5" r="12" fill="#c9cfd2" stroke="#8d979c" stroke-width="1"/><circle cx="462.2" cy="124.5" r="8.6" fill="#e9eef0" stroke="#5d6a70" stroke-width="1.2"/>
+<rect x="84" y="176" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="87.0" y="177" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="84" y="190" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="87.0" y="191" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="100" y="176" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="100" y="190" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="198" y="150" width="6" height="10" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="212" y="150" width="6" height="10" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="213.8" y="151" width="2.4000000000000004" height="8" fill="#555" opacity=".35"/>
+<rect x="226" y="150" width="6" height="10" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="240" y="150" width="6" height="10" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="241.8" y="151" width="2.4000000000000004" height="8" fill="#555" opacity=".35"/>
+<rect x="124" y="214" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="127.0" y="215" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="124" y="226" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="140" y="222" width="6" height="10" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="141.8" y="223" width="2.4000000000000004" height="8" fill="#555" opacity=".35"/>
+<rect x="292" y="192" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="295.0" y="193" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="308" y="192" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="324" y="192" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="327.0" y="193" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="340" y="192" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="360" y="192" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="363.0" y="193" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="376" y="192" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="392" y="192" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="395.0" y="193" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="200" y="286" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="203.0" y="287" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="214" y="286" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="228" y="286" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="231.0" y="287" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="242" y="286" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="262" y="298" width="6" height="10" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="263.8" y="299" width="2.4000000000000004" height="8" fill="#555" opacity=".35"/>
+<rect x="276" y="298" width="6" height="10" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="290" y="298" width="6" height="10" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="291.8" y="299" width="2.4000000000000004" height="8" fill="#555" opacity=".35"/>
+<rect x="420" y="292" width="10" height="6" rx="1" fill="#2a2a2d" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<rect x="423.0" y="293" width="4.0" height="4" fill="#555" opacity=".35"/>
+<rect x="436" y="292" width="10" height="6" rx="1" fill="#cdb88a" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>
+<g filter="url(#sh)"><rect x="-42" y="64" width="116" height="86" rx="3" fill="url(#metalV)" stroke="#7b868c" stroke-width="1.2"/><rect x="-36" y="70" width="104" height="74" rx="2" fill="none" stroke="#98a2a8" stroke-width="1"/><rect x="-42" y="76" width="6" height="62" fill="#1d2326"/><rect x="-39" y="82" width="3" height="50" fill="#0a0d0e"/><path d="M-30,76 H64 M-30,138 H64" stroke="#8e989e" stroke-width=".8"/><rect x="60" y="64" width="14" height="86" rx="2" fill="url(#metalH)" opacity=".55"/></g>
+<g filter="url(#sh)"><rect x="-42" y="276" width="100" height="64" rx="3" fill="#18181a" stroke="#000" stroke-width="1"/><rect x="-38" y="280" width="92" height="12" rx="2" fill="#3a3a3e" opacity=".7"/><rect x="-42" y="288" width="9" height="40" fill="#050506"/><rect x="-30" y="296" width="70" height="3" fill="#2c2c30"/><rect x="-30" y="318" width="70" height="3" fill="#2c2c30"/><rect x="52" y="276" width="6" height="64" fill="#0c0c0e"/></g>
+<g filter="url(#sh)"><rect x="89" y="239" width="46" height="46" rx="6" fill="#1b1d1f"/><circle cx="112" cy="262" r="21" fill="url(#capTop)" stroke="#8a949a" stroke-width="1"/><circle cx="112" cy="262" r="14" fill="none" stroke="#9aa3a9" stroke-width="1"/><path d="M112,241 A21,21 0 0 0 112,283 Z" fill="#23262a" opacity=".92"/><text x="122" y="264.5" font-size="6.2" fill="#3a3f43" text-anchor="middle" font-weight="700">100µ</text></g>
+<g filter="url(#sh)"><rect x="89" y="299" width="46" height="46" rx="6" fill="#1b1d1f"/><circle cx="112" cy="322" r="21" fill="url(#capTop)" stroke="#8a949a" stroke-width="1"/><circle cx="112" cy="322" r="14" fill="none" stroke="#9aa3a9" stroke-width="1"/><path d="M112,301 A21,21 0 0 0 112,343 Z" fill="#23262a" opacity=".92"/><text x="122" y="324.5" font-size="6.2" fill="#3a3f43" text-anchor="middle" font-weight="700">100µ</text></g>
+<g filter="url(#sh)"><rect x="150" y="270" width="26" height="32" rx="2" fill="url(#chip)" stroke="#000" stroke-width=".6"/><rect x="153" y="266" width="20" height="5" fill="#bfc5c9"/><rect x="152" y="302" width="6" height="6" fill="#bfc5c9"/><rect x="160" y="302" width="6" height="6" fill="#bfc5c9"/><rect x="168" y="302" width="6" height="6" fill="#bfc5c9"/></g>
+<g filter="url(#sh)"><rect x="150" y="318" width="26" height="14" rx="2" fill="#1b1b1e"/><rect x="152" y="318" width="5" height="14" fill="#c9ced1"/></g>
+<g filter="url(#sh)"><rect x="84" y="156" width="24" height="14" rx="2" fill="#d8c58a" stroke="#8b7a45" stroke-width=".8"/><rect x="88" y="160" width="16" height="6" fill="#bda865" opacity=".7"/></g>
+<g filter="url(#sh)"><rect x="26" y="12" width="42" height="42" rx="4" fill="url(#metalV)" stroke="#6f7b82" stroke-width="1"/><circle cx="47" cy="33" r="14" fill="url(#btnCap)" stroke="#0e0f10" stroke-width="1.2"/><circle cx="42" cy="28" r="4.5" fill="#fff" opacity=".18"/><circle cx="31" cy="17" r="2" fill="#555"/><circle cx="63" cy="17" r="2" fill="#555"/><circle cx="31" cy="49" r="2" fill="#555"/><circle cx="63" cy="49" r="2" fill="#555"/></g>
+<g filter="url(#sh)"><rect x="134" y="80" width="35.6" height="53.3" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="139.9" y="85.9" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="139.9" y="103.7" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="139.9" y="121.5" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="157.7" y="85.9" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="157.7" y="103.7" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="157.7" y="121.5" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+</g>
+<g filter="url(#sh)"><rect x="416" y="142" width="35.6" height="53.3" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="421.9" y="147.9" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="421.9" y="165.7" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="421.9" y="183.4" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="439.7" y="147.9" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="439.7" y="165.7" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="439.7" y="183.4" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+</g>
+<g filter="url(#sh)">
+<rect x="154.0" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="154.0" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="166.0" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="166.0" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="158.2" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="158.2" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="170.2" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="170.2" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="162.4" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="162.4" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="174.4" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="174.4" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="166.6" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="166.6" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="178.6" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="178.6" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="170.8" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="170.8" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="182.8" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="182.8" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="175.0" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="175.0" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="187.0" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="187.0" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="179.2" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="179.2" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="191.2" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="191.2" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="183.4" y="160" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="183.4" y="196" width="2.2" height="5" fill="#c9ced1"/>
+<rect x="149" y="195.4" width="5" height="2.2" fill="#c9ced1"/><rect x="186" y="195.4" width="5" height="2.2" fill="#c9ced1"/>
+<rect x="153" y="164" width="34" height="34" rx="2" fill="url(#chip)" stroke="#000" stroke-width=".6"/><circle cx="158" cy="169" r="2" fill="#555"/><text x="170" y="180" font-size="5.2" fill="#b9c0c4" text-anchor="middle" font-family="Consolas,monospace">16U2</text><text x="170" y="188" font-size="4.4" fill="#8d959a" text-anchor="middle" font-family="Consolas,monospace">ATMEL</text></g>
+<g filter="url(#sh)"><rect x="118" y="214" width="30" height="15" rx="3" fill="url(#metalV)" stroke="#69757b" stroke-width="1"/><rect x="121" y="217" width="24" height="9" rx="2" fill="none" stroke="#8b969c" stroke-width=".7"/></g>
+<g filter="url(#sh)"><rect x="206" y="164" width="15" height="30" rx="3" fill="url(#metalV)" stroke="#69757b" stroke-width="1"/><rect x="209" y="167" width="9" height="24" rx="2" fill="none" stroke="#8b969c" stroke-width=".7"/></g>
+<g filter="url(#sh)"><rect x="186" y="205" width="256" height="70" rx="3" fill="#161618" stroke="#000" stroke-width="1"/>
+<rect x="189" y="208" width="250" height="64" rx="2" fill="none" stroke="#2b2b2f" stroke-width="1"/>
+<rect x="197.0" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="197.0" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="214.8" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="214.8" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="232.6" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="232.6" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="250.3" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="250.3" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="268.1" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="268.1" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="285.9" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="285.9" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="303.7" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="303.7" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="321.5" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="321.5" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="339.2" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="339.2" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="357.0" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="357.0" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="374.8" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="374.8" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="392.6" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="392.6" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="410.4" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="410.4" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="428.1" y="207" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="428.1" y="264" width="4.4" height="9" fill="#cfd4d7" stroke="#80888d" stroke-width=".4"/>
+<rect x="192" y="214" width="244" height="52" rx="2.5" fill="url(#chip)" stroke="#000" stroke-width=".8"/>
+<path d="M192,233.0 A7,7 0 0 1 192,247.0" fill="#161618" stroke="#3a3a3f" stroke-width="1"/>
+<circle cx="206" cy="256" r="2.6" fill="#35353a"/>
+<text x="320" y="236" font-size="11.5" fill="#c7ccd0" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-weight="700" letter-spacing=".8">ATMEGA328P-PU</text><text x="320" y="251" font-size="8.5" fill="#8f979c" text-anchor="middle" font-family="Consolas,Menlo,monospace">1608  ARDUINO  UNO</text></g>
+<rect x="140.45" y="8.89" width="177.78" height="17.78" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="141.14" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="146.34" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="158.91" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="164.11" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="176.69" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="181.89" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="194.47" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="199.67" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="212.25" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="217.45" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="230.03" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="235.23" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="247.80" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="253.00" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="265.58" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="270.78" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="283.36" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="288.56" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="301.14" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="306.34" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="328.89" y="8.89" width="142.23" height="17.78" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="329.58" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="334.78" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="347.36" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="352.56" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="365.14" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="370.34" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="382.92" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="388.12" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="400.69" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="405.89" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="418.47" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="423.67" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="436.25" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="441.45" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="454.03" y="9.58" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="459.23" y="14.78" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="168.89" y="346.67" width="142.23" height="17.78" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="169.58" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="174.78" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="187.36" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="192.56" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="205.14" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="210.34" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="222.91" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="228.11" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="240.69" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="245.89" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="258.47" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="263.67" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="276.25" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="281.45" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="294.03" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="299.23" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="328.89" y="346.67" width="106.67" height="17.78" fill="url(#hdr)" stroke="#000" stroke-width=".6"/>
+<rect x="329.58" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="334.78" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="347.36" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="352.56" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="365.14" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="370.34" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="382.92" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="388.12" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="400.69" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="405.89" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<rect x="418.47" y="347.36" width="16.4" height="16.4" fill="none" stroke="#3a3a3e" stroke-width=".7"/>
+<rect x="423.67" y="352.56" width="6" height="6" fill="url(#gold)" stroke="#7a5d12" stroke-width=".5"/>
+<text x="149.34" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">SCL</text>
+<text x="167.11" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">SDA</text>
+<text x="184.89" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">AREF</text>
+<text x="202.67" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">GND</text>
+<text x="220.45" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">13</text>
+<text x="238.23" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">12</text>
+<text x="256.00" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~11</text>
+<text x="273.78" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~10</text>
+<text x="291.56" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~9</text>
+<text x="309.34" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">8</text>
+<text x="337.78" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">7</text>
+<text x="355.56" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~6</text>
+<text x="373.34" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~5</text>
+<text x="391.12" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">4</text>
+<text x="408.89" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">~3</text>
+<text x="426.67" y="43.78" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">2</text>
+<text x="444.45" y="43.78" font-size="5.0" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">TX→1</text>
+<text x="462.23" y="43.78" font-size="5.0" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">RX←0</text>
+<text x="195.56" y="335.56" font-size="5.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">IOREF</text>
+<text x="213.34" y="335.56" font-size="5.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">RESET</text>
+<text x="231.11" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">3.3V</text>
+<text x="248.89" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">5V</text>
+<text x="266.67" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">GND</text>
+<text x="284.45" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">GND</text>
+<text x="302.23" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">VIN</text>
+<text x="337.78" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A0</text>
+<text x="355.56" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A1</text>
+<text x="373.34" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A2</text>
+<text x="391.12" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A3</text>
+<text x="408.89" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A4</text>
+<text x="426.67" y="335.56" font-size="6.2" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">A5</text>
+<text x="471.12" y="61.78" font-size="8" text-anchor="end" font-weight="700" letter-spacing=".5" fill="#f2fbfb">DIGITAL (PWM~)</text>
+<path d="M328.89,58.78 H379.12" stroke="#f2fbfb" stroke-width="1"/>
+<text x="168.89" y="317.56" font-size="8" text-anchor="start" font-weight="700" letter-spacing=".5" fill="#f2fbfb">POWER</text>
+<text x="435.56" y="317.56" font-size="8" text-anchor="end" font-weight="700" letter-spacing=".5" fill="#f2fbfb">ANALOG IN</text>
+<path d="M328.89,314.55999999999995 H373.56" stroke="#f2fbfb" stroke-width="1"/>
+<path d="M214.89,314.55999999999995 H311.12" stroke="#f2fbfb" stroke-width="1"/>
+<text x="47.00" y="66.00" font-size="6.4" text-anchor="middle" font-weight="700" letter-spacing="0" fill="#f2fbfb">RESET</text>
+<text x="434.00" y="208.00" font-size="6.4" text-anchor="middle" font-weight="700" letter-spacing="0" fill="#f2fbfb">ICSP</text>
+<text x="152.00" y="76.00" font-size="5.6" text-anchor="middle" font-weight="600" letter-spacing="0" fill="#f2fbfb">ICSP2</text>
+<g transform="translate(350 92)" fill="none" stroke="#f2fbfb" stroke-width="5.2" stroke-linecap="round"><circle cx="-17" cy="0" r="15"/><circle cx="17" cy="0" r="15"/><path d="M-24,0 H-10" stroke-width="3.2"/><path d="M10,0 H24 M17,-7 V7" stroke-width="3.2"/></g>
+<text x="350" y="128" font-size="16" font-weight="800" fill="#f2fbfb" text-anchor="middle" letter-spacing="2.4">ARDUINO</text>
+<text x="350" y="156" font-size="23" font-weight="800" fill="#f2fbfb" text-anchor="middle" letter-spacing="5">UNO</text>
+<text x="350" y="170" font-size="5.2" fill="#f2fbfb" text-anchor="middle" letter-spacing=".8" opacity=".85">ARDUINO.CC   MADE IN ITALY   REV3</text>
+<text x="276.00" y="86.60" font-size="6.8" text-anchor="start" font-weight="700" letter-spacing="0" fill="#f2fbfb">L</text>
+<text x="276.00" y="106.60" font-size="6.8" text-anchor="start" font-weight="700" letter-spacing="0" fill="#f2fbfb">TX</text>
+<text x="276.00" y="126.60" font-size="6.8" text-anchor="start" font-weight="700" letter-spacing="0" fill="#f2fbfb">RX</text>
+<text x="276.00" y="152.60" font-size="6.8" text-anchor="start" font-weight="700" letter-spacing="0" fill="#f2fbfb">ON</text>
+</svg></div>
+  <script src="js/storage.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/learn.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
